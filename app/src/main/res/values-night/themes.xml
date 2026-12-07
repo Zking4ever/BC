@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.HUBC" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/hubc_primary</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorPrimaryContainer">@color/hubc_primary_container</item>
+    </style>
+</resources>

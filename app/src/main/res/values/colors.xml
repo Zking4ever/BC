@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="hubc_primary">#0F766E</color>
+    <color name="hubc_primary_dark">#0B4F4A</color>
+    <color name="hubc_primary_container">#CCFBF1</color>
+</resources>
