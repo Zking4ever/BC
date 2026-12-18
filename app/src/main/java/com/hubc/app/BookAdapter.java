@@ -1,12 +1,12 @@
 package com.hubc.app;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -16,7 +16,7 @@ import java.util.List;
 
 public class BookAdapter extends RecyclerView.Adapter<BookAdapter.BookViewHolder> {
 
-    private static final String[][] COVER_COLORS = {
+    static final String[][] COVER_COLORS = {
             {"#0F766E", "#14B8A6"},
             {"#6D28D9", "#A78BFA"},
             {"#B45309", "#F59E0B"},
@@ -86,9 +86,16 @@ public class BookAdapter extends RecyclerView.Adapter<BookAdapter.BookViewHolder
                 .setStartDelay(Math.min(position, 6) * 60L)
                 .start();
 
-        // TODO: open the Book Details screen here
-        holder.itemView.setOnClickListener(v ->
-                Toast.makeText(v.getContext(), book.getTitle(), Toast.LENGTH_SHORT).show());
+        // Open the Book Details screen
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(v.getContext(), BookDetailsActivity.class);
+            intent.putExtra(BookDetailsActivity.EXTRA_TITLE, book.getTitle());
+            intent.putExtra(BookDetailsActivity.EXTRA_AUTHOR, book.getAuthor());
+            intent.putExtra(BookDetailsActivity.EXTRA_CATEGORY, book.getCategory());
+            intent.putExtra(BookDetailsActivity.EXTRA_PRICE, book.getPricePerWeek());
+            intent.putExtra(BookDetailsActivity.EXTRA_AVAILABLE, book.isAvailable());
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override
