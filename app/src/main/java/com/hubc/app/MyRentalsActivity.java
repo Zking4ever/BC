@@ -4,7 +4,6 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
@@ -36,7 +35,6 @@ public class MyRentalsActivity extends AppCompatActivity {
         EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT));
         setContentView(R.layout.activity_my_rentals);
 
-        // Header goes under the status bar; bottom keeps clear of the navigation bar
         View header = findViewById(R.id.header);
         float d = getResources().getDisplayMetrics().density;
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -55,7 +53,6 @@ public class MyRentalsActivity extends AppCompatActivity {
         loadMockRentals();
         refresh();
 
-        // Active / History tabs
         ChipGroup chipGroup = findViewById(R.id.chipGroupTabs);
         chipGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
             if (checkedIds.isEmpty()) return;
@@ -63,20 +60,9 @@ public class MyRentalsActivity extends AppCompatActivity {
             refresh();
         });
 
-        // Bottom navigation
-        BottomNavigationView nav = findViewById(R.id.bottomNav);
-        nav.setSelectedItemId(R.id.nav_rentals);
-        nav.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();
-            if (id == R.id.nav_rentals) return true;
-            if (id == R.id.nav_home) {
-                finish(); // back to the Home screen
-                return true;
-            }
-            Toast.makeText(this, item.getTitle() + ": coming soon",
-                    Toast.LENGTH_SHORT).show();
-            return false;
-        });
+        // Bottom navigation (shared helper)
+        NavHelper.setup(this, (BottomNavigationView) findViewById(R.id.bottomNav),
+                R.id.nav_rentals);
     }
 
     private void refresh() {

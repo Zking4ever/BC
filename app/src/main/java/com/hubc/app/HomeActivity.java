@@ -1,6 +1,5 @@
 package com.hubc.app;
 
-import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
@@ -10,7 +9,6 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
@@ -108,20 +106,9 @@ public class HomeActivity extends AppCompatActivity {
 
         btnClear.setOnClickListener(v -> etSearch.setText(""));
 
-        // Bottom navigation
-        BottomNavigationView nav = findViewById(R.id.bottomNav);
-        nav.setSelectedItemId(R.id.nav_home);
-        nav.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();
-            if (id == R.id.nav_home) return true;
-            if (id == R.id.nav_rentals) {
-                startActivity(new Intent(this, MyRentalsActivity.class));
-                return false; // Home stays highlighted
-            }
-            Toast.makeText(this, item.getTitle() + ": coming soon",
-                    Toast.LENGTH_SHORT).show();
-            return false;
-        });
+        // Bottom navigation (shared helper)
+        NavHelper.setup(this, (BottomNavigationView) findViewById(R.id.bottomNav),
+                R.id.nav_home);
     }
 
     private void setupList(RecyclerView rv, BookAdapter adapter) {
