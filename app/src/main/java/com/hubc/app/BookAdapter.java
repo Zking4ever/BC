@@ -46,12 +46,18 @@ public class BookAdapter extends RecyclerView.Adapter<BookAdapter.BookViewHolder
         Book book = books.get(position);
         float d = holder.itemView.getResources().getDisplayMetrics().density;
 
-        String[] pair = COVER_COLORS[Math.abs(book.getTitle().hashCode()) % COVER_COLORS.length];
-        GradientDrawable cover = new GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                new int[]{Color.parseColor(pair[0]), Color.parseColor(pair[1])});
-        holder.cover.setBackground(cover);
-        holder.tvInitial.setText(book.getTitle().substring(0, 1).toUpperCase());
+        if (book.getImageResId() != 0) {
+            holder.cover.setBackgroundResource(book.getImageResId());
+            holder.tvInitial.setVisibility(View.GONE);
+        } else {
+            String[] pair = COVER_COLORS[Math.abs(book.getTitle().hashCode()) % COVER_COLORS.length];
+            GradientDrawable cover = new GradientDrawable(
+                    GradientDrawable.Orientation.TL_BR,
+                    new int[]{Color.parseColor(pair[0]), Color.parseColor(pair[1])});
+            holder.cover.setBackground(cover);
+            holder.tvInitial.setVisibility(View.VISIBLE);
+            holder.tvInitial.setText(book.getTitle().substring(0, 1).toUpperCase());
+        }
 
         GradientDrawable tag = new GradientDrawable();
         tag.setColor(Color.parseColor("#55000000"));
@@ -94,6 +100,7 @@ public class BookAdapter extends RecyclerView.Adapter<BookAdapter.BookViewHolder
             intent.putExtra(BookDetailsActivity.EXTRA_CATEGORY, book.getCategory());
             intent.putExtra(BookDetailsActivity.EXTRA_PRICE, book.getPricePerWeek());
             intent.putExtra(BookDetailsActivity.EXTRA_AVAILABLE, book.isAvailable());
+            intent.putExtra(BookDetailsActivity.EXTRA_IMAGE, book.getImageResId());
             v.getContext().startActivity(intent);
         });
     }
