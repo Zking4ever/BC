@@ -101,6 +101,8 @@ public class RegisterActivity extends AppCompatActivity {
         if (!valid) return;
 
         setLoading(true);
+        UserPrefs.saveUser(this, fullName, phone, email, password);
+        UserPrefs.loginUser(this, phone); // <--- Add this line so the new user becomes active immediately
 
         // TODO: replace with POST /api/v1/auth/register (Retrofit),
         // then open the OTP screen and call POST /api/v1/auth/verify-otp
@@ -108,6 +110,7 @@ public class RegisterActivity extends AppCompatActivity {
             setLoading(false);
             Toast.makeText(this, "Account created (mock). OTP screen is next.",
                     Toast.LENGTH_LONG).show();
+            finish();
         }, 1500);
     }
 

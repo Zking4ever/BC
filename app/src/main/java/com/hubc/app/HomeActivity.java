@@ -157,13 +157,14 @@ public class HomeActivity extends AppCompatActivity {
 
     // Temporary data. Later this comes from GET /api/v1/books (Retrofit).
     private void loadMockBooks() {
-        allBooks.add(new Book("Atomic Habits", "James Clear", "Self-help", 30, true));
-        allBooks.add(new Book("Things Fall Apart", "Chinua Achebe", "Fiction", 20, true));
-        allBooks.add(new Book("Fiker Eske Mekabir", "Haddis Alemayehu", "Fiction", 25, false));
-        allBooks.add(new Book("The Alchemist", "Paulo Coelho", "Fiction", 20, true));
-        allBooks.add(new Book("Deep Work", "Cal Newport", "Self-help", 28, true));
-        allBooks.add(new Book("Sapiens", "Yuval Noah Harari", "History", 35, true));
-        allBooks.add(new Book("Rich Dad Poor Dad", "Robert Kiyosaki", "Business", 25, false));
-        allBooks.add(new Book("The Lean Startup", "Eric Ries", "Business", 30, true));
+        allBooks.add(new Book("Atomic Habits", "James Clear", "Self-help", 30, true, R.drawable.atomic_habits));
+        allBooks.add(new Book("Things Fall Apart", "Chinua Achebe", "Fiction", 20, true, R.drawable.things_fall_apart));
+        allBooks.add(new Book("Fiker Eske Mekabir", "Haddis Alemayehu", "Fiction", 25, false,R.drawable.fiker_eske_mekabir));
+
+        allBooks.add(new Book("The Alchemist", "Paulo Coelho", "Fiction", 20, true, R.drawable.the_alchemist));
+        allBooks.add(new Book("Deep Work", "Cal Newport", "Self-help", 28, true, R.drawable.deep_work));
+        allBooks.add(new Book("Sapiens", "Yuval Noah Harari", "History", 35, true, R.drawable.sapiens));
+        allBooks.add(new Book("Rich Dad Poor Dad", "Robert Kiyosaki", "Business", 25, false, R.drawable.rich_dad_poor_dad));
+        allBooks.add(new Book("The Lean Startup", "Eric Ries", "Business", 30, true, R.drawable.the_lean_startup));
     }
 }
