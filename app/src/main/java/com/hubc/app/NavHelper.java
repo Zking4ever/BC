@@ -19,7 +19,9 @@ public final class NavHelper {
 
             Class<?> target = null;
             if (id == R.id.nav_home) target = HomeActivity.class;
+            else if (id == R.id.nav_explore) target = ExploreActivity.class;
             else if (id == R.id.nav_rentals) target = MyRentalsActivity.class;
+            else if (id == R.id.nav_books) target = MyBooksActivity.class;
             else if (id == R.id.nav_profile) target = ProfileActivity.class;
             // TODO: nav_explore -> ExploreActivity, nav_books -> MyBooksActivity
 

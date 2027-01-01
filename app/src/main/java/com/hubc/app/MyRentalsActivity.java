@@ -84,14 +84,14 @@ public class MyRentalsActivity extends AppCompatActivity {
     // The backend decides the status; the app only displays it.
     private void loadMockRentals() {
         allRentals.add(new Rental("Atomic Habits", "James Clear", "Self-help",
-                2, 60, Rental.ACTIVE, "Due in 9 days"));
+                2, 60, Rental.ACTIVE, "Due in 9 days", R.drawable.atomic_habits));
         allRentals.add(new Rental("The Alchemist", "Paulo Coelho", "Fiction",
-                1, 20, Rental.DUE_SOON, "Due tomorrow"));
+                1, 20, Rental.DUE_SOON, "Due tomorrow", R.drawable.the_alchemist));
         allRentals.add(new Rental("Sapiens", "Yuval Noah Harari", "History",
-                4, 140, Rental.ACTIVE, "Due in 21 days"));
+                4, 140, Rental.ACTIVE, "Due in 21 days", R.drawable.deep_work));
         allRentals.add(new Rental("Deep Work", "Cal Newport", "Self-help",
-                2, 56, Rental.RETURNED, "Returned on 20 Nov"));
+                2, 56, Rental.RETURNED, "Returned on 20 Nov", R.drawable.sapiens));
         allRentals.add(new Rental("Things Fall Apart", "Chinua Achebe", "Fiction",
-                1, 20, Rental.RETURNED, "Returned on 3 Nov"));
+                1, 20, Rental.RETURNED, "Returned on 3 Nov", R.drawable.things_fall_apart));
     }
 }

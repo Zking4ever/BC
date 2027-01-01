@@ -96,7 +96,6 @@ public class RentalAdapter extends RecyclerView.Adapter<RentalAdapter.RentalView
                 .setStartDelay(Math.min(position, 6) * 60L)
                 .start();
 
-        // TODO: open a rental details screen (extend / request return)
         holder.itemView.setOnClickListener(v ->
                 Toast.makeText(v.getContext(), "Rental details: coming soon",
                         Toast.LENGTH_SHORT).show());

@@ -39,6 +39,12 @@
         <activity
             android:name=".ProfileActivity"
             android:exported="false" />
+        <activity
+            android:name=".ExploreActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MyBooksActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
