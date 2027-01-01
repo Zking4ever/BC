@@ -17,7 +17,6 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-
 public class ProfileActivity extends AppCompatActivity {
 
     @Override
@@ -36,12 +35,6 @@ public class ProfileActivity extends AppCompatActivity {
                     (int) (20 * d), (int) (56 * d));
             return insets;
         });
-
-        // TODO: the real user data comes from GET /api/v1/users/me
-        String name = "Abigiya Eyasu";
-        ((TextView) findViewById(R.id.tvName)).setText(name);
-        ((TextView) findViewById(R.id.tvPhone)).setText("+251 911 234 567");
-        ((TextView) findViewById(R.id.tvAvatar)).setText(name.substring(0, 1).toUpperCase());
 
         // Translucent pill behind the role text
         GradientDrawable pill = new GradientDrawable();
@@ -66,6 +59,7 @@ public class ProfileActivity extends AppCompatActivity {
                         .setMessage("You will need to log in again.")
                         .setNegativeButton("Cancel", null)
                         .setPositiveButton("Log out", (dialog, which) -> {
+                            UserPrefs.logout(this);
                             // TODO: also delete the saved token here
                             Intent intent = new Intent(this, MainActivity.class);
                             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
@@ -76,5 +70,20 @@ public class ProfileActivity extends AppCompatActivity {
 
         NavHelper.setup(this, (BottomNavigationView) findViewById(R.id.bottomNav),
                 R.id.nav_profile);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadUserData();
+    }
+
+    private void loadUserData() {
+        String name = UserPrefs.getCurrentName(this);
+        String phone = UserPrefs.getCurrentPhone(this);
+        ((TextView) findViewById(R.id.tvName)).setText(name);
+        ((TextView) findViewById(R.id.tvPhone)).setText(phone);
+        String avatarLetter = (name != null && !name.isEmpty()) ? name.substring(0, 1).toUpperCase() : "A";
+        ((TextView) findViewById(R.id.tvAvatar)).setText(avatarLetter);
     }
 }

@@ -77,12 +77,17 @@ public class MainActivity extends AppCompatActivity {
             tilPassword.setError("Password must be at least 6 characters");
             return;
         }
-
+        if (!UserPrefs.validateLogin(this, identifier, password)) {
+            tilIdentifier.setError("Account not found or incorrect password");
+            Toast.makeText(this, "Please register an account first", Toast.LENGTH_LONG).show();
+            return;
+        }
         setLoading(true);
 
         // TODO: replace this fake delay with POST /api/v1/auth/login (Retrofit)
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             setLoading(false);
+            UserPrefs.loginUser(this, identifier);
             // TODO: save the token from the backend response here
             startActivity(new Intent(this, HomeActivity.class));
             finish();

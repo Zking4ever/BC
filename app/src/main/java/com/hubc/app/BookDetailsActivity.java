@@ -27,6 +27,7 @@ public class BookDetailsActivity extends AppCompatActivity {
     public static final String EXTRA_CATEGORY = "category";
     public static final String EXTRA_PRICE = "price";
     public static final String EXTRA_AVAILABLE = "available";
+    public static final String EXTRA_IMAGE = "image";
 
     private int pricePerWeek;
     private int weeks = 1;
@@ -43,6 +44,8 @@ public class BookDetailsActivity extends AppCompatActivity {
         String category = getIntent().getStringExtra(EXTRA_CATEGORY);
         pricePerWeek = getIntent().getIntExtra(EXTRA_PRICE, 0);
         boolean available = getIntent().getBooleanExtra(EXTRA_AVAILABLE, false);
+        int imageResId = getIntent().getIntExtra(EXTRA_IMAGE, 0);
+
         if (title == null) title = "Book";
         if (author == null) author = "";
         if (category == null) category = "";
@@ -61,16 +64,25 @@ public class BookDetailsActivity extends AppCompatActivity {
             return insets;
         });
 
-        // Gradient cover (same colors as the card on the Home screen)
-        String[] pair = BookAdapter.COVER_COLORS[
-                Math.abs(title.hashCode()) % BookAdapter.COVER_COLORS.length];
-        GradientDrawable cover = new GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                new int[]{Color.parseColor(pair[0]), Color.parseColor(pair[1])});
-        float r = 32 * d;
-        cover.setCornerRadii(new float[]{0, 0, 0, 0, r, r, r, r});
-        findViewById(R.id.cover).setBackground(cover);
-        ((TextView) findViewById(R.id.tvInitial)).setText(title.substring(0, 1).toUpperCase());
+        View coverView = findViewById(R.id.cover);
+        TextView tvInitial = findViewById(R.id.tvInitial);
+
+        if (imageResId != 0) {
+            coverView.setBackgroundResource(imageResId);
+            tvInitial.setVisibility(View.GONE);
+        } else {
+            // Gradient cover (same colors as the card on the Home screen)
+            String[] pair = BookAdapter.COVER_COLORS[
+                    Math.abs(title.hashCode()) % BookAdapter.COVER_COLORS.length];
+            GradientDrawable cover = new GradientDrawable(
+                    GradientDrawable.Orientation.TL_BR,
+                    new int[]{Color.parseColor(pair[0]), Color.parseColor(pair[1])});
+            float r = 32 * d;
+            cover.setCornerRadii(new float[]{0, 0, 0, 0, r, r, r, r});
+            coverView.setBackground(cover);
+            tvInitial.setText(title.substring(0, 1).toUpperCase());
+            tvInitial.setVisibility(View.VISIBLE);
+        }
 
         // Round semi-transparent back button
         GradientDrawable circle = new GradientDrawable();
