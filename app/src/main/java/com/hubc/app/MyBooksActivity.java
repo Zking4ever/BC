@@ -89,8 +89,8 @@ public class MyBooksActivity extends AppCompatActivity {
     private void loadMockData() {
         listedBooks.add(new Book("Atomic Habits", "James Clear", "Self-help", 30, true, R.drawable.atomic_habits));
         listedBooks.add(new Book("The Alchemist", "Paulo Coelho", "Fiction", 20, true, R.drawable.the_alchemist));
-        listedBooks.add(new Book("Sapiens", "Yuval Noah Harari", "History", 35, true, R.drawable.sapiens));
-        listedBooks.add(new Book("Deep Work", "Cal Newport", "Self-help", 28, false, R.drawable.deep_work));
+        listedBooks.add(new Book("Sapiens", "Yuval Noah Harari", "History", 35, true, R.drawable.deep_work));
+        listedBooks.add(new Book("Deep Work", "Cal Newport", "Self-help", 28, false, R.drawable.sapiens));
 
         wishlistBooks.add(new Book("The Lean Startup", "Eric Ries", "Business", 30, true, R.drawable.the_lean_startup));
         wishlistBooks.add(new Book("Things Fall Apart", "Chinua Achebe", "Fiction", 20, true, R.drawable.things_fall_apart));

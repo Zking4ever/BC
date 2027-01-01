@@ -32,20 +32,26 @@ public class RentalAdapter extends RecyclerView.Adapter<RentalAdapter.RentalView
         return new RentalViewHolder(view);
     }
 
+
     @Override
     public void onBindViewHolder(@NonNull RentalViewHolder holder, int position) {
         Rental r = rentals.get(position);
         float d = holder.itemView.getResources().getDisplayMetrics().density;
 
-        // Gradient cover (same colors as the Home cards)
-        String[] pair = BookAdapter.COVER_COLORS[
-                Math.abs(r.getTitle().hashCode()) % BookAdapter.COVER_COLORS.length];
-        GradientDrawable cover = new GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                new int[]{Color.parseColor(pair[0]), Color.parseColor(pair[1])});
-        cover.setCornerRadius(14 * d);
-        holder.cover.setBackground(cover);
-        holder.tvInitial.setText(r.getTitle().substring(0, 1).toUpperCase());
+        if (r.getImageResId() != 0) {
+            holder.cover.setBackgroundResource(r.getImageResId());
+            holder.tvInitial.setVisibility(View.GONE);
+        } else {
+            String[] pair = BookAdapter.COVER_COLORS[
+                    Math.abs(r.getTitle().hashCode()) % BookAdapter.COVER_COLORS.length];
+            GradientDrawable cover = new GradientDrawable(
+                    GradientDrawable.Orientation.TL_BR,
+                    new int[]{Color.parseColor(pair[0]), Color.parseColor(pair[1])});
+            cover.setCornerRadius(14 * d);
+            holder.cover.setBackground(cover);
+            holder.tvInitial.setVisibility(View.VISIBLE);
+            holder.tvInitial.setText(r.getTitle().substring(0, 1).toUpperCase());
+        }
 
         holder.tvTitle.setText(r.getTitle());
         holder.tvAuthor.setText(r.getAuthor());
@@ -85,7 +91,6 @@ public class RentalAdapter extends RecyclerView.Adapter<RentalAdapter.RentalView
                 .setStartDelay(Math.min(position, 6) * 60L)
                 .start();
 
-        // TODO: open a rental details screen (extend / request return)
         holder.itemView.setOnClickListener(v ->
                 Toast.makeText(v.getContext(), "Rental details: coming soon",
                         Toast.LENGTH_SHORT).show());
