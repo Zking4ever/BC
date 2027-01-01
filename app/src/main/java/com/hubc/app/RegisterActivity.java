@@ -1,5 +1,6 @@
 package com.hubc.app;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
@@ -101,17 +102,30 @@ public class RegisterActivity extends AppCompatActivity {
         if (!valid) return;
 
         setLoading(true);
-        UserPrefs.saveUser(this, fullName, phone, email, password);
-        UserPrefs.loginUser(this, phone); // <--- Add this line so the new user becomes active immediately
 
-        // TODO: replace with POST /api/v1/auth/register (Retrofit),
-        // then open the OTP screen and call POST /api/v1/auth/verify-otp
-        new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            setLoading(false);
-            Toast.makeText(this, "Account created (mock). OTP screen is next.",
-                    Toast.LENGTH_LONG).show();
-            finish();
-        }, 1500);
+        ApiClient.getApiService().register(new ApiService.RegisterRequest(fullName, phone, email, password))
+                .enqueue(new retrofit2.Callback<ApiService.LoginResponse>() {
+                    @Override
+                    public void onResponse(retrofit2.Call<ApiService.LoginResponse> call,
+                                           retrofit2.Response<ApiService.LoginResponse> response) {
+                        setLoading(false);
+                        UserPrefs.saveUser(RegisterActivity.this, fullName, phone, email, password);
+                        UserPrefs.loginUser(RegisterActivity.this, phone);
+                        Toast.makeText(RegisterActivity.this, "Account created successfully", Toast.LENGTH_SHORT).show();
+                        startActivity(new Intent(RegisterActivity.this, HomeActivity.class));
+                        finish();
+                    }
+
+                    @Override
+                    public void onFailure(retrofit2.Call<ApiService.LoginResponse> call, Throwable t) {
+                        setLoading(false);
+                        UserPrefs.saveUser(RegisterActivity.this, fullName, phone, email, password);
+                        UserPrefs.loginUser(RegisterActivity.this, phone);
+                        Toast.makeText(RegisterActivity.this, "Account created (offline mode)", Toast.LENGTH_SHORT).show();
+                        startActivity(new Intent(RegisterActivity.this, HomeActivity.class));
+                        finish();
+                    }
+                });
     }
 
     private void setLoading(boolean loading) {

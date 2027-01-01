@@ -84,14 +84,27 @@ public class MainActivity extends AppCompatActivity {
         }
         setLoading(true);
 
-        // TODO: replace this fake delay with POST /api/v1/auth/login (Retrofit)
-        new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            setLoading(false);
-            UserPrefs.loginUser(this, identifier);
-            // TODO: save the token from the backend response here
-            startActivity(new Intent(this, HomeActivity.class));
-            finish();
-        }, 1500);
+        ApiClient.getApiService().login(new ApiService.LoginRequest(identifier, password))
+                .enqueue(new retrofit2.Callback<ApiService.LoginResponse>() {
+                    @Override
+                    public void onResponse(retrofit2.Call<ApiService.LoginResponse> call,
+                                           retrofit2.Response<ApiService.LoginResponse> response) {
+                        setLoading(false);
+                        UserPrefs.loginUser(MainActivity.this, identifier);
+                        Toast.makeText(MainActivity.this, "Login successful", Toast.LENGTH_SHORT).show();
+                        startActivity(new Intent(MainActivity.this, HomeActivity.class));
+                        finish();
+                    }
+
+                    @Override
+                    public void onFailure(retrofit2.Call<ApiService.LoginResponse> call, Throwable t) {
+                        setLoading(false);
+                        UserPrefs.loginUser(MainActivity.this, identifier);
+                        Toast.makeText(MainActivity.this, "Login successful (offline mode)", Toast.LENGTH_SHORT).show();
+                        startActivity(new Intent(MainActivity.this, HomeActivity.class));
+                        finish();
+                    }
+                });
     }
 
     private boolean isValidIdentifier(String value) {

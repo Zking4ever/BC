@@ -13,9 +13,10 @@ public class Rental {
     private final int totalPrice;
     private final int status;
     private final String dueText;
+    private final int imageResId;
 
     public Rental(String title, String author, String category,
-                  int weeks, int totalPrice, int status, String dueText) {
+                  int weeks, int totalPrice, int status, String dueText, int imageResId) {
         this.title = title;
         this.author = author;
         this.category = category;
@@ -23,6 +24,12 @@ public class Rental {
         this.totalPrice = totalPrice;
         this.status = status;
         this.dueText = dueText;
+        this.imageResId = imageResId;
+    }
+
+    public Rental(String title, String author, String category,
+                  int weeks, int totalPrice, int status, String dueText) {
+        this(title, author, category, weeks, totalPrice, status, dueText, 0);
     }
 
     public String getTitle() { return title; }
@@ -32,6 +39,7 @@ public class Rental {
     public int getTotalPrice() { return totalPrice; }
     public int getStatus() { return status; }
     public String getDueText() { return dueText; }
+    public int getImageResId() { return imageResId; }
 
     // Active tab = rentals that are not returned yet
     public boolean isActive() { return status != RETURNED; }
