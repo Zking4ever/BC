@@ -72,19 +72,12 @@ public class ProfileActivity extends AppCompatActivity {
 
         avatarContainer.setOnClickListener(v -> pickImageLauncher.launch("image/*"));
 
-        // Menu rows (excluding notifications, addresses, payments)
-        int[] rowIds = {R.id.rowEdit, R.id.rowHelp};
-        for (int id : rowIds) {
-            TextView row = findViewById(id);
-            row.setOnClickListener(v -> Toast.makeText(this,
-                    row.getText().toString().replaceAll("[^a-zA-Z &]", "").trim() + ": coming soon",
-                    Toast.LENGTH_SHORT).show());
-        }
-
-        // Action rows
-        findViewById(R.id.rowNotifications).setOnClickListener(v -> showNotificationSettingsDialog());
+        // Action rows (opens their respective dialogs)
+        findViewById(R.id.rowEdit).setOnClickListener(v -> showEditProfileDialog());
         findViewById(R.id.rowAddresses).setOnClickListener(v -> showAddressDialog());
         findViewById(R.id.rowPayments).setOnClickListener(v -> showPaymentDialog());
+        findViewById(R.id.rowNotifications).setOnClickListener(v -> showNotificationSettingsDialog());
+        findViewById(R.id.rowHelp).setOnClickListener(v -> showHelpDialog());
 
         // Stat shortcuts
         findViewById(R.id.statRead).setOnClickListener(v ->
@@ -200,6 +193,42 @@ public class ProfileActivity extends AppCompatActivity {
                             .apply();
                     Toast.makeText(this, "Payment method saved!", Toast.LENGTH_SHORT).show();
                 })
+                .show();
+    }
+
+    private void showEditProfileDialog() {
+        View dialogView = getLayoutInflater().inflate(R.layout.dialog_edit_profile, null);
+        TextInputEditText etEditName = dialogView.findViewById(R.id.etEditName);
+        TextInputEditText etEditPhone = dialogView.findViewById(R.id.etEditPhone);
+
+        etEditName.setText(UserPrefs.getCurrentName(this));
+        etEditPhone.setText(UserPrefs.getCurrentPhone(this));
+
+        new MaterialAlertDialogBuilder(this)
+                .setView(dialogView)
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Save Changes", (dialog, which) -> {
+                    String newName = etEditName.getText() != null ? etEditName.getText().toString().trim() : "";
+                    String newPhone = etEditPhone.getText() != null ? etEditPhone.getText().toString().trim() : "";
+
+                    if (!newName.isEmpty()) {
+                        SharedPreferences prefs = UserPrefs.getPrefs(this);
+                        prefs.edit()
+                                .putString("current_name", newName)
+                                .putString("current_phone", newPhone)
+                                .apply();
+                        loadUserData();
+                        Toast.makeText(this, "Profile updated successfully!", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .show();
+    }
+
+    private void showHelpDialog() {
+        View dialogView = getLayoutInflater().inflate(R.layout.dialog_help, null);
+        new MaterialAlertDialogBuilder(this)
+                .setView(dialogView)
+                .setPositiveButton("Close", null)
                 .show();
     }
 
