@@ -52,8 +52,7 @@ public class ExploreActivity extends AppCompatActivity {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
             v.setPadding(bars.left, 0, bars.right, Math.max(bars.bottom, ime.bottom));
-            header.setPadding((int) (20 * d), bars.top + (int) (24 * d),
-                    (int) (20 * d), (int) (48 * d));
+
             return insets;
         });
 

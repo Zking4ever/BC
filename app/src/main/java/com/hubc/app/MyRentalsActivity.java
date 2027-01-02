@@ -40,8 +40,7 @@ public class MyRentalsActivity extends AppCompatActivity {
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(bars.left, 0, bars.right, bars.bottom);
-            header.setPadding((int) (20 * d), bars.top + (int) (24 * d),
-                    (int) (20 * d), (int) (24 * d));
+
             return insets;
         });
 
