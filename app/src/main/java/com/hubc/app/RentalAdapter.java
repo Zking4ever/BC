@@ -5,6 +5,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -32,16 +33,21 @@ public class RentalAdapter extends RecyclerView.Adapter<RentalAdapter.RentalView
         return new RentalViewHolder(view);
     }
 
-
     @Override
     public void onBindViewHolder(@NonNull RentalViewHolder holder, int position) {
         Rental r = rentals.get(position);
         float d = holder.itemView.getResources().getDisplayMetrics().density;
 
         if (r.getImageResId() != 0) {
-            holder.cover.setBackgroundResource(r.getImageResId());
+            holder.ivCover.setVisibility(View.VISIBLE);
+            holder.ivCover.setImageResource(r.getImageResId());
             holder.tvInitial.setVisibility(View.GONE);
+            GradientDrawable mask = new GradientDrawable();
+            mask.setCornerRadius(14 * d);
+            holder.cover.setBackground(mask);
         } else {
+            holder.ivCover.setVisibility(View.GONE);
+            holder.tvInitial.setVisibility(View.VISIBLE);
             String[] pair = BookAdapter.COVER_COLORS[
                     Math.abs(r.getTitle().hashCode()) % BookAdapter.COVER_COLORS.length];
             GradientDrawable cover = new GradientDrawable(
@@ -49,7 +55,6 @@ public class RentalAdapter extends RecyclerView.Adapter<RentalAdapter.RentalView
                     new int[]{Color.parseColor(pair[0]), Color.parseColor(pair[1])});
             cover.setCornerRadius(14 * d);
             holder.cover.setBackground(cover);
-            holder.tvInitial.setVisibility(View.VISIBLE);
             holder.tvInitial.setText(r.getTitle().substring(0, 1).toUpperCase());
         }
 
@@ -103,11 +108,13 @@ public class RentalAdapter extends RecyclerView.Adapter<RentalAdapter.RentalView
 
     static class RentalViewHolder extends RecyclerView.ViewHolder {
         final View cover;
+        final ImageView ivCover;
         final TextView tvInitial, tvTitle, tvAuthor, tvPeriod, tvDue, tvStatus;
 
         RentalViewHolder(@NonNull View itemView) {
             super(itemView);
             cover = itemView.findViewById(R.id.cover);
+            ivCover = itemView.findViewById(R.id.ivCover);
             tvInitial = itemView.findViewById(R.id.tvInitial);
             tvTitle = itemView.findViewById(R.id.tvTitle);
             tvAuthor = itemView.findViewById(R.id.tvAuthor);
