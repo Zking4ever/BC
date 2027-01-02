@@ -8,9 +8,17 @@ public final class UserPrefs {
     private static final String KEY_CURRENT_NAME = "current_name";
     private static final String KEY_CURRENT_PHONE = "current_phone";
     private static final String KEY_CURRENT_EMAIL = "current_email";
-
+    private static final String KEY_AVATAR_URI = "avatar_uri";
     private UserPrefs() {}
+    public static void saveAvatarUri(Context context, String uriString) {
+        String phone = getCurrentPhone(context);
+        getPrefs(context).edit().putString(KEY_AVATAR_URI + "_" + phone, uriString).apply();
+    }
 
+    public static String getAvatarUri(Context context) {
+        String phone = getCurrentPhone(context);
+        return getPrefs(context).getString(KEY_AVATAR_URI + "_" + phone, null);
+    }
     public static SharedPreferences getPrefs(Context context) {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
     }
